@@ -117,35 +117,41 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 repositories {
     maven{url'https://maven.blamejared.com'}
     mavenCentral()
+    maven { url 'https://gitee.com/kongzhongtitians/maven-repo/raw/main' }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        // 如果你使用 ForgeGradle，需要保留下面这行；否则请删除。
+        forRepositories(fg.repository)
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+    /*
     maven{
         name = "SimpleMavenRepo"
         url = "https://raw.githubusercontent.com/yiyuyan/SimpleMavenRepo/refs/heads/master/"
     }
+    */
 }
 
 dependencies {
+    jarJar.enable()
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-85-FORGE:api")
     // runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-85-FORGE")
-    implementation fg.deobf("app.netlify.kongzhongtitian:PipeUtilities:1.20.1forge-1.0.13")
-    implementation fg.deobf("gd.rf.kongzhongtitian:RecipesAPI:1.20.1forge-1.1.1")
+    implementation fg.deobf("app.netlify.kongzhongtitian:PipeUtilities:1.20.1forge-1.0.15")
+    implementation fg.deobf("maven.modrinth:biFKOqEN:wDUIw89M")
 
-    jarJar("app.netlify.kongzhongtitian:PipeUtilities:[1.20.1forge-1.0.13,)")
-    jarJar("gd.rf.kongzhongtitian:RecipesAPI:[1.20.1forge-1.1.1,)")
-}
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
-                             forge_version       : forge_version, forge_version_range: forge_version_range,
-                             loader_version_range: loader_version_range,
-                             mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-                             mod_authors         : mod_authors, mod_description: mod_description,]
-
-    inputs.properties replaceProperties
-
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
-    }
-}
+    jarJar("app.netlify.kongzhongtitian:PipeUtilities:[1.20.1forge-1.0.15,)")
+    jarJar("maven.modrinth:biFKOqEN:[wDUIw89M]") { // 或者用 [1.0,)
+        jarJar.pin(it, "wDUIw89M")
+        transitive = false // 强烈建议：避免解析不存在的传递依赖
+    }}
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar).configure {

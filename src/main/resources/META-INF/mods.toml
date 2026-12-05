@@ -3,7 +3,7 @@ loaderVersion = "[47,48)"
 license = "MIT"
 [[mods]]
 modId = "exura"
-version = "1.2.0-rc10"
+version = "1.2.0-rc11"
 displayName = "Extra Utilities Reborn Again"
 logoFile="logo.png"
 authors = "kongzhongtitian"
@@ -23,12 +23,12 @@ side = "BOTH"
 [[dependencies."exura"]]
 modId = "recipesapi"
 mandatory = true
-versionRange = "[1.1.0,)"
+versionRange = "[1.1.1,)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies."exura"]]
-modId = "pipe_api"
+modId = "pipe_utilities"
 mandatory = true
-versionRange = "[1.0.6,)"
+versionRange = "[1.0.15,)"
 ordering = "NONE"
 side = "BOTH"

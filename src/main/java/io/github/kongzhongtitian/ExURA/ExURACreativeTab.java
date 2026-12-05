@@ -31,7 +31,7 @@ public class ExURACreativeTab {
                         });
                         for (Item item : ForgeRegistries.ITEMS) {
                             ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
-                            if (id != null && "pipe_api".equals(id.getNamespace())) {
+                            if (id != null && "pipe_utilities".equals(id.getNamespace())) {
                                 output.accept(item);
                             }
                         }
